@@ -1,6 +1,8 @@
 package com.example.bookshelf.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -12,29 +14,33 @@ import com.example.bookshelf.ui.screens.BookDetailsScreen
 import com.example.bookshelf.ui.screens.BookListScreen
 import com.example.bookshelf.viewmodel.BookAction
 import com.example.bookshelf.viewmodel.BookViewModel
+import com.example.bookshelf.viewmodel.UiState
 
 @Composable
 fun AppNavigation(viewModel: BookViewModel = viewModel()) {
 
     val navController = rememberNavController()
-    val books = viewModel.books
+    val books by viewModel.books.collectAsState()
+    val uiState by viewModel.uiState.collectAsState()
 
     NavHost(navController = navController, startDestination = "list") {
 
         composable("list") {
             BookListScreen(
                 books = books,
+                uiState = uiState,
                 onBookClick = { id -> navController.navigate("details/$id") },
                 onAddClick = { navController.navigate("add") },
-                onAction = viewModel::onAction
+                onAction = viewModel::onAction,
+                onSearch = { query -> viewModel.searchBooks(query) }
             )
         }
 
         composable(
             route = "details/{itemId}",
-            arguments = listOf(navArgument("itemId") { type = NavType.IntType })
+            arguments = listOf(navArgument("itemId") { type = NavType.LongType })
         ) { backStackEntry ->
-            val itemId = backStackEntry.arguments?.getInt("itemId")
+            val itemId = backStackEntry.arguments?.getLong("itemId")
             val book = books.find { it.id == itemId }
             BookDetailsScreen(
                 book = book,
