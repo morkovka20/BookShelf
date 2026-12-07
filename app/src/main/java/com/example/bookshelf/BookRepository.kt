@@ -3,8 +3,9 @@ package com.example.bookshelf
 import com.example.bookshelf.model.Book
 import com.example.bookshelf.network.OpenLibraryApi
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class BookRepository(
+class BookRepository @Inject constructor(
     private val bookDao: BookDao,
     private val api: OpenLibraryApi
 ) {

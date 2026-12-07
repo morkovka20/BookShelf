@@ -10,8 +10,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class BookViewModel(private val repository: BookRepository) : ViewModel() {
+@HiltViewModel
+class BookViewModel @Inject constructor(
+    private val repository: BookRepository
+) : ViewModel() {
 
     val books: StateFlow<List<Book>> = repository.getAllBooks()
         .stateIn(

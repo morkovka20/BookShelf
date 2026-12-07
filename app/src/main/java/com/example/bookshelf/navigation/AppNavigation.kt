@@ -3,7 +3,7 @@ package com.example.bookshelf.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -17,7 +17,7 @@ import com.example.bookshelf.viewmodel.BookViewModel
 import com.example.bookshelf.viewmodel.UiState
 
 @Composable
-fun AppNavigation(viewModel: BookViewModel = viewModel()) {
+fun AppNavigation(viewModel: BookViewModel = hiltViewModel()) {
 
     val navController = rememberNavController()
     val books by viewModel.books.collectAsState()
